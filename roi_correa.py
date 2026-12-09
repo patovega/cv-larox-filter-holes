@@ -1,6 +1,17 @@
-import sys, glob, json, cv2
+import sys, glob, json, os, shutil, tempfile, zipfile, cv2
 
-video = sys.argv[1] if len(sys.argv) > 1 else sorted(glob.glob("data/12022026/*.mp4"))[0]
+def primer_video_de_zips():
+    """Extrae a %TEMP% el primer video (por nombre) que haya dentro de data/zipped/*.zip."""
+    cands = [(os.path.basename(i.filename), z, i.filename) for z in sorted(glob.glob("data/zipped/*.zip"))
+             for i in zipfile.ZipFile(z).infolist() if i.filename.endswith(".mp4")]
+    if not cands: sys.exit("No hay videos en data/zipped/*.zip")
+    _, z, member = min(cands)
+    dst = os.path.join(tempfile.gettempdir(), "larox_roi.mp4")
+    with zipfile.ZipFile(z) as zf, zf.open(member) as s, open(dst, "wb") as d:
+        shutil.copyfileobj(s, d, 1 << 22)
+    return dst
+
+video = sys.argv[1] if len(sys.argv) > 1 else primer_video_de_zips()
 # ROI de la correa del filtro Larox (x1, y1, x2, y2) en píxeles del frame 1280x720
 with open("config.json", encoding="utf-8") as f:
     r = json.load(f)["roi_correa"]

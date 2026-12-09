@@ -111,6 +111,7 @@ if __name__ == "__main__":
     jobs = [(k, p["video"], *rango(g, p), *ubic[p["video"]], g["corto"]) for k, g in enumerate(segs) for p in g["partes"]]
     with Pool(6) as p:
         clips = p.map(trabajo, jobs, chunksize=1)
+    os.makedirs("video/output", exist_ok=True)
     wr = cv2.VideoWriter("video/output/timelapse_correa.mp4", cv2.VideoWriter_fourcc(*"mp4v"), OUT_FPS, (1280, 720))
     c = 0
     for g in segs:

@@ -16,6 +16,7 @@ def etiqueta_video(f, video):
     cv2.rectangle(f, (770, 12), (1268, 62), LIMA, 2)
     cv2.putText(f, txt, (790, 45), cv2.FONT_HERSHEY_SIMPLEX, 0.85, LIMA, 2, cv2.LINE_AA)
 
+os.makedirs(os.path.dirname(DST), exist_ok=True)
 wr = cv2.VideoWriter(TMP, cv2.VideoWriter_fourcc(*"mp4v"), FPS, (1280, 720))
 for portada in portadas:
     for _ in range(FPS * 5): wr.write(portada)
