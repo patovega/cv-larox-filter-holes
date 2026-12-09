@@ -3,7 +3,10 @@ import json, cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 E = json.load(open("estadisticas.json"))
-F = "C:/Windows/Fonts/segoeui.ttf"
+import os
+F = next((p for p in ("C:/Windows/Fonts/segoeui.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                      "/System/Library/Fonts/Supplemental/Arial.ttf") if os.path.exists(p)), None)
+if F is None: raise SystemExit("No se encontró una fuente TrueType; edita la variable F en portada.py")
 t1, t2, t3 = (ImageFont.truetype(F, s) for s in (42, 26, 29))
 hm = lambda s: f"{int(s // 3600)} h {int(s % 3600 // 60):02d} min"
 prom = E["mov"] / E["n"]

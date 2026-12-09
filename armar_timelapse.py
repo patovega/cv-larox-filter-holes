@@ -1,6 +1,6 @@
 """Etapa 2: detecta los movimientos de la correa desde data/signals y arma el timelapse
 (solo los tramos con movimiento, con ROI ampliado y hora de inicio/fin/duración)."""
-import glob, json, os, sys, zipfile
+import glob, json, os, sys, tempfile, zipfile
 from datetime import datetime, timedelta
 from multiprocessing import Pool
 import cv2
@@ -10,7 +10,7 @@ STEP = int(sys.argv[1]) if len(sys.argv) > 1 else 10      # 1 de cada STEP frame
 OUT_FPS = 30
 UMBRAL, MIN_DUR, UNIR_GAP = 0.5, 1.0, 10.0
 CORTO, PAD = 5.0, 5.0   # movimientos < CORTO s se destacan y llevan PAD s antes y después               # señal, s, s
-SCRATCH = r"C:/Users/patri/AppData/Local/Temp/claude/s/625391431371/scratchpad/clips2"
+SCRATCH = os.path.join(tempfile.gettempdir(), "larox_clips")  # clips intermedios (cache)
 CFG = json.load(open("config.json", encoding="utf-8"))
 ESC = CFG.get("escala_tiempo_real", 1.0)   # tiempo real = tiempo de video * ESC (cada archivo de 10 min cubre 5 min reales)
 R, Z = CFG["roi_correa"], CFG["zona_ampliada"]

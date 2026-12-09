@@ -5,7 +5,7 @@ from multiprocessing import Pool
 import cv2
 import numpy as np
 
-SCRATCH = r"C:/Users/patri/AppData/Local/Temp/claude/s/625391431371/scratchpad/tmp"
+SCRATCH = os.path.join(tempfile.gettempdir(), "larox_tmp")
 R = json.load(open("config.json", encoding="utf-8"))["roi_correa"]
 
 def senal(path):
